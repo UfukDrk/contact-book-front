@@ -1,32 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import './App.css'
+import { Outlet, Link, NavLink } from 'react-router-dom'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function App () {
   return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src="/vite.svg" className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <div className="app-shell">
+      <header className="navbar">
+        <div className="navbar-inner">
+          <Link to="/" className="brand">
+            <span className="brand-badge">CB</span>
+            <span>Contact Book</span>
+          </Link>
+
+          <nav className="nav-links">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+            >
+              All Contacts
+            </NavLink>
+            <NavLink
+              to="/new"
+              className={({ isActive }) => isActive ? 'nav-link nav-cta active' : 'nav-link nav-cta'}
+            >
+              + New Contact
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container">
+        <Outlet />
+      </main>
     </div>
   )
 }
